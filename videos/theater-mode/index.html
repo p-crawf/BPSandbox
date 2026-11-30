@@ -30,6 +30,8 @@ body{background:#fff;color:var(--bp-black);font-family:'Inter',sans-serif;font-s
 .video-player-wrap{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;width:100%;margin-bottom:24px}
 /* Theater mode: player spans both columns on a full-bleed dark band */
 body.is-theater .page-content{padding-top:0}
+/* Non-theater: fixed 80px side gutters instead of the centered max-width */
+@media(min-width:901px){body:not(.is-theater) .page-content{max-width:none;padding-inline:80px}}
 body.is-theater .video-stage{grid-column:1 / -1;position:relative;padding:24px 0;margin-bottom:32px;background:#0b0b0b;box-shadow:0 0 0 100vmax #0b0b0b;clip-path:inset(0 -100vmax)}
 body.is-theater .video-player-wrap{margin:0 auto;border-radius:8px;width:min(100%,calc((100vh - 108px) * 16 / 9))}
 body.is-theater .video-sidebar{grid-row:2}
