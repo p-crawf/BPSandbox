@@ -24,7 +24,7 @@ html{scroll-behavior:smooth}
 body{background:#fff;color:var(--bp-black);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;min-height:100vh;overflow-x:clip}
 .page-content{max-width:var(--max-width);margin:0 auto;padding:32px 24px 64px}
 .video-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto 1fr;column-gap:40px;align-items:start}
-.video-stage{grid-column:1;grid-row:1}
+.video-stage{grid-column:1;grid-row:1;container-type:inline-size}
 .video-main{grid-column:1;grid-row:2}
 .video-sidebar{grid-column:2;grid-row:1 / span 2}
 .video-player-wrap{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;width:100%;margin-bottom:24px}
@@ -35,7 +35,7 @@ body.is-theater .page-content{padding-top:0}
 body.is-theater .video-stage{grid-column:1 / -1;position:relative;padding:0;margin-bottom:32px;background:#0b0b0b;box-shadow:0 0 0 100vmax #0b0b0b;clip-path:inset(0 -100vmax)}
 body.is-theater .video-player-wrap{margin:0 auto;border-radius:0;width:min(100%,calc((100vh - 60px) * 16 / 9));max-height:calc(100vh - 60px);transition:width .45s ease,margin .45s ease}
 /* Before playback: poster runs edge to edge; on play it settles to 16:9 with side bars */
-body.is-theater .video-stage.is-idle .video-player-wrap{width:100vw;margin-left:calc(50% - 50vw)}
+body.is-theater .video-stage.is-idle .video-player-wrap{width:100vw;margin-left:calc(50% - 50vw);aspect-ratio:auto;height:calc(min(100cqw, (100vh - 60px) * 16 / 9) * 9 / 16)}
 body.is-theater .video-stage.is-idle mux-player{--media-object-fit:cover;--media-poster-image-background-size:cover}
 body.is-theater .video-sidebar{grid-row:2}
 @media(max-width:900px){
@@ -82,16 +82,6 @@ mux-player{width:100%;height:100%;display:block;--media-object-fit:contain}
 .guide-cta:hover{border-color:var(--bp-blue)}
 .guide-cta-text{font-size:.88rem;font-weight:500}
 .guide-cta-arrow{font-size:1.1rem;color:var(--bp-blue);flex-shrink:0}
-.downloads-list{display:flex;flex-direction:column;gap:10px}
-.dl-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid var(--bp-border);border-radius:8px;text-decoration:none;color:var(--bp-black);font-size:.88rem;transition:border-color .15s,background .15s}
-.dl-item:hover{border-color:var(--bp-blue);background:var(--bp-gray-light)}
-.dl-item-left{display:flex;align-items:center;gap:10px}
-.dl-icon{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.7rem;font-weight:700;letter-spacing:.03em}
-.dl-icon-mp4{background:#e8f4fb;color:#1e8abb}
-.dl-icon-pdf{background:#fde8e8;color:#c0392b}
-.dl-name{font-weight:500}
-.dl-size{font-size:.78rem;color:var(--bp-gray);margin-top:1px}
-.dl-arrow{color:var(--bp-blue);font-size:1rem}
 .next-card{border:1px solid var(--bp-border);border-radius:12px;overflow:hidden;margin-bottom:28px;text-decoration:none;color:var(--bp-black);display:block;transition:border-color .15s}
 .next-card:hover{border-color:var(--bp-blue)}
 .next-card-thumb{aspect-ratio:16/9;overflow:hidden;background:#000}
@@ -161,6 +151,10 @@ bp-global-header,bp-global-footer{display:block}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           Share
         </button>
+        <a class="share-btn" href="https://stream.mux.com/Bvd6sk2gc01YHdl02iRYMxfIs2Me1Yj5qOc5mLExZF02HY/high.mp4?download=9th-commandment-do-not-bear-false-witness.mp4" download style="text-decoration:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          Download
+        </a>
         <button type="button" class="theater-toggle" id="theater-toggle" role="switch" aria-checked="true" title="Toggle theater mode (t)">
           <span class="tt-track" aria-hidden="true"></span>
           Theater mode
@@ -183,32 +177,6 @@ bp-global-header,bp-global-footer{display:block}
         </a>
       </div>
       <div id="reflect-slot-main" hidden></div>
-
-      <div class="section-block">
-        <p class="section-label">Downloads</p>
-        <div class="downloads-list">
-          <a class="dl-item" href="https://stream.mux.com/Bvd6sk2gc01YHdl02iRYMxfIs2Me1Yj5qOc5mLExZF02HY/high.mp4?download=9th-commandment-do-not-bear-false-witness.mp4" download>
-            <div class="dl-item-left">
-              <div class="dl-icon dl-icon-mp4">MP4</div>
-              <div>
-                <div class="dl-name">Full Video</div>
-                <div class="dl-size">High quality · MP4</div>
-              </div>
-            </div>
-            <span class="dl-arrow">↓</span>
-          </a>
-          <a class="dl-item" href="https://d1bsmz3sdihplr.cloudfront.net/media/10commandments/scripts/10c-word-9-transcript-xis6xhd.pdf" target="_blank" rel="noopener noreferrer">
-            <div class="dl-item-left">
-              <div class="dl-icon dl-icon-pdf">PDF</div>
-              <div>
-                <div class="dl-name">Transcript</div>
-                <div class="dl-size">Full transcript · PDF</div>
-              </div>
-            </div>
-            <span class="dl-arrow">↓</span>
-          </a>
-        </div>
-      </div>
     </div>
 
     <aside class="video-sidebar" id="video-sidebar">
