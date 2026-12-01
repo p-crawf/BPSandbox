@@ -31,7 +31,7 @@ body{background:#fff;color:var(--bp-black);font-family:'Inter',sans-serif;font-s
 .vd-titlebar .crumb{display:flex;align-items:center;gap:8px;font-size:1.25rem;color:var(--bp-gray)}
 .vd-titlebar svg{width:14px;height:14px}
 .video-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto 1fr;column-gap:40px;align-items:start}
-.video-stage{grid-column:1;grid-row:1;container-type:inline-size}
+.video-stage{grid-column:1;grid-row:1}
 .video-main{grid-column:1;grid-row:2}
 .video-sidebar{grid-column:2;grid-row:1 / span 2}
 .video-player-wrap{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;width:100%;margin-bottom:24px}
@@ -40,9 +40,13 @@ body.is-theater .page-content{padding-top:0}
 /* Non-theater: fixed 80px side gutters instead of the centered max-width */
 @media(min-width:901px){body:not(.is-theater) .page-content{max-width:none;padding-inline:80px}}
 body.is-theater .video-stage{grid-column:1 / -1;position:relative;padding:0;margin-bottom:32px;background:#0b0b0b;box-shadow:0 0 0 100vmax #0b0b0b;clip-path:inset(0 -100vmax)}
-body.is-theater .video-player-wrap{margin:0 auto;border-radius:0;width:min(100%,calc((100vh - 59px) * 16 / 9));max-height:calc(100vh - 59px);transition:width .45s ease,margin .45s ease}
-/* Before playback: poster runs edge to edge; on play it settles to 16:9 with side bars */
-body.is-theater .video-stage.is-idle .video-player-wrap{width:100vw;margin-left:calc(50% - 50vw);aspect-ratio:auto;height:calc(min(100cqw, (100vh - 59px) * 16 / 9) * 9 / 16)}
+/* YouTube-style sizing: height = viewport minus room for header, breadcrumbs and the
+   video title (so the title stays above the fold), never below 360px, never wider than
+   the viewport. Width follows from height, so the player grows on large screens. */
+body.is-theater{--theater-reserve:250px;--theater-h:min(56.25vw,max(360px,calc(100vh - var(--theater-reserve))));--theater-w:calc(var(--theater-h) * 16 / 9)}
+body.is-theater .video-player-wrap{aspect-ratio:auto;height:var(--theater-h);width:var(--theater-w);margin:0 0 0 calc(50% - var(--theater-w) / 2);border-radius:0;transition:width .45s ease,margin .45s ease}
+/* Before playback: poster runs edge to edge at the same height; on play it narrows to 16:9 with side bars */
+body.is-theater .video-stage.is-idle .video-player-wrap{width:100vw;margin-left:calc(50% - 50vw)}
 body.is-theater .video-stage.is-idle mux-player{--media-object-fit:cover;--media-poster-image-background-size:cover}
 body.is-theater .video-sidebar{grid-row:2}
 @media(max-width:900px){
