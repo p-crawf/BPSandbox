@@ -32,8 +32,8 @@ body{background:#fff;color:var(--bp-black);font-family:'Inter',sans-serif;font-s
 body.is-theater .page-content{padding-top:0}
 /* Non-theater: fixed 80px side gutters instead of the centered max-width */
 @media(min-width:901px){body:not(.is-theater) .page-content{max-width:none;padding-inline:80px}}
-body.is-theater .video-stage{grid-column:1 / -1;position:relative;padding:24px 0;margin-bottom:32px;background:#0b0b0b;box-shadow:0 0 0 100vmax #0b0b0b;clip-path:inset(0 -100vmax)}
-body.is-theater .video-player-wrap{margin:0 auto;border-radius:8px;width:min(100%,calc((100vh - 108px) * 16 / 9))}
+body.is-theater .video-stage{grid-column:1 / -1;position:relative;padding:0;margin-bottom:32px;background:#0b0b0b;box-shadow:0 0 0 100vmax #0b0b0b;clip-path:inset(0 -100vmax)}
+body.is-theater .video-player-wrap{margin:0 auto;border-radius:0;width:min(100%,calc((100vh - 60px) * 16 / 9))}
 body.is-theater .video-sidebar{grid-row:2}
 @media(max-width:900px){
   .video-layout{grid-template-columns:minmax(0,1fr)}
@@ -212,7 +212,7 @@ bp-global-header,bp-global-footer{display:block}
     <aside class="video-sidebar" id="video-sidebar">
       <a class="next-card" href="../looking-back-on-the-10-commandments/">
         <div class="next-card-thumb">
-          <img src="https://ik.imagekit.io/bpweb1/web/media/10commandments/icons/16x9/tr:q-90,w-600/10C_YT%20Thumbnails_lookingback_horizontal_no%20text_v1.jpg" alt="Looking Back thumbnail" loading="lazy">
+          <img src="https://image.mux.com/aNx7wHtkyDktYh33RLpJls1fH00zwURTd016326QkWVsU/thumbnail.jpg?width=640&height=360&fit_mode=smartcrop" alt="Looking Back thumbnail" loading="lazy">
         </div>
         <div class="next-card-body">
           <div class="next-card-eyebrow">Next Episode</div>
@@ -252,7 +252,7 @@ bp-global-header,bp-global-footer{display:block}
           </div>
         </a>
         <a class="related-item" href="../looking-back-on-the-10-commandments/">
-          <img class="related-thumb" src="https://ik.imagekit.io/bpweb1/web/media/10commandments/icons/16x9/tr:q-90,w-96/10C_YT%20Thumbnails_lookingback_horizontal_no%20text_v1.jpg" alt="" loading="lazy">
+          <img class="related-thumb" src="https://image.mux.com/aNx7wHtkyDktYh33RLpJls1fH00zwURTd016326QkWVsU/thumbnail.jpg?width=192&height=108&fit_mode=smartcrop" alt="" loading="lazy">
           <div class="related-item-info">
             <div class="related-item-title">Looking Back on the 10 Commandments</div>
             <div class="related-item-sub">The 10 Commandments · Ep. 11</div>
